@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doubao tiếng Việt</title>
+  <link rel="stylesheet" href="./popup.css">
+  <script type="module" src="./popup.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Doubao tiếng Việt</h1>
+      <label class="row primary">Bật tiện ích <input type="checkbox" name="enabled" form="settings"></label>
+    </header>
+    <form id="settings">
+      <fieldset>
+        <legend>Dịch tự động</legend>
+        <label class="row">Tin nhắn gửi đi <input type="checkbox" name="outbound"></label>
+        <label class="row">Hiển thị bản dịch hội thoại <input type="checkbox" name="inbound"></label>
+        <label class="row">Giao diện Doubao <input type="checkbox" name="localize"></label>
+        <label class="field">Hiển thị hội thoại
+          <select name="displayMode">
+            <option value="bilingual">Song ngữ</option>
+            <option value="vietnamese">Chỉ tiếng Việt</option>
+          </select>
+        </label>
+      </fieldset>
+      <fieldset>
+        <legend>Bộ dịch</legend>
+        <div class="row">
+          <span>Chrome trên thiết bị · VI ↔ ZH</span>
+          <span id="builtin-badge" class="badge" role="status">Đang kiểm tra…</span>
+        </div>
+        <div class="offline-pack">
+          <button type="button" id="download-pack" disabled>Tải gói ngôn ngữ ngoại tuyến</button>
+          <progress id="pack-progress" max="1" value="0" aria-label="Tiến độ tải gói ngôn ngữ" hidden></progress>
+          <output id="pack-status" role="status"></output>
+        </div>
+        <label class="field">Dịch vụ
+          <select name="engine">
+            <option value="google">Chrome trên thiết bị / Google miễn phí</option>
+            <option value="llm">LLM tùy chỉnh</option>
+          </select>
+        </label>
+        <label class="field">Bộ dịch tin nhắn gửi đi
+          <select name="outboundEngine">
+            <option value="inherit">Dùng bộ dịch chung</option>
+            <option value="llm">LLM tùy chỉnh · Việt → Trung</option>
+            <option value="google-direct">Google Translate trực tiếp</option>
+          </select>
+        </label>
+        <div id="llm-options" hidden>
+          <label class="field">URL API
+            <input name="endpoint" type="url" placeholder="https://…/v1/chat/completions">
+          </label>
+          <label class="field">Tên mô hình <input name="model" type="text"></label>
+          <label class="field">Khóa API <input name="apiKey" type="password" autocomplete="off"></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Công cụ phát triển</legend>
+        <label class="row">Thu thập chuỗi giao diện <input type="checkbox" name="harvestMode"></label>
+        <div class="actions">
+          <button type="button" id="export">Xuất JSON</button>
+          <button type="button" id="clear">Xóa bộ nhớ đệm</button>
+        </div>
+      </fieldset>
+    </form>
+    <output id="status" role="status" aria-live="polite"></output>
+  </main>
+</body>
+</html>

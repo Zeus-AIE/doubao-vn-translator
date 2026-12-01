@@ -1,0 +1,19 @@
+# Local credentials, settings exports, and browser data
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.local.json
+config.local.*
+settings.local.*
+secrets/
+credentials/
+User Data/
+chrome-profile/
+doubao-ui-harvest*.json
+
+# Development files
+node_modules/
+*.log

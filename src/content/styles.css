@@ -1,0 +1,46 @@
+.db-vn-localize :is(#input-engine-container, [data-testid="chat_input"]) [contenteditable="true"]
+  [data-placeholder="发消息或按住空格说话..."]::before {
+  content: "Nhập tin nhắn hoặc giữ phím cách để nói…" !important;
+}
+
+.db-vn-localize :is(#input-engine-container, [data-testid="chat_input"]) [contenteditable="true"]
+  [data-placeholder^="发消息或创建任务"]::before {
+  content: "Nhập tin nhắn hoặc tạo tác vụ… / dùng kỹ năng · @ thêm tài liệu" !important;
+}
+
+*:has(+ .db-vn-translation[data-hide-original="true"]) {
+  display: none !important;
+}
+
+.db-vn-translation {
+  margin-block: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  border-inline-start: 3px solid #0d9488;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, currentColor 5%, transparent);
+  overflow-wrap: anywhere;
+}
+
+.db-vn-translation > button {
+  display: inline-block;
+  margin-block-end: 0.4rem;
+  padding: 0.25rem 0.55rem;
+  border: 1px solid currentColor;
+  border-radius: 0.35rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+}
+
+.db-vn-notice {
+  position: fixed;
+  z-index: 2147483647;
+  inset-inline-end: 1rem;
+  inset-block-end: 1rem;
+  max-width: min(24rem, 90vw);
+  background: #182b32;
+  color: #fff;
+  font: 0.875rem system-ui, sans-serif;
+}
